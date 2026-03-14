@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Student Management System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <header>
+    <div class="logo">Student <span>Management</span></div>
+    <div class="db-status">
+      <span class="dot" id="db-dot"></span>
+      <span id="db-label">Connecting...</span>
+    </div>
+  </header>
+
+  <!-- ADD STUDENT FORM -->
+  <section class="form-section">
+    <h2>Add New Student</h2>
+
+    <div class="form-grid">
+
+      <div class="form-group">
+        <label>Full Name *</label>
+        <input type="text" id="f-name"
+               placeholder="e.g. Rahul Sharma" />
+        <span class="error" id="e-name"></span>
+      </div>
+
+      <div class="form-group">
+        <label>Email Address *</label>
+        <input type="email" id="f-email"
+               placeholder="e.g. rahul@email.com" />
+        <span class="error" id="e-email"></span>
+      </div>
+
+      <div class="form-group">
+        <label>Course *</label>
+        <input type="text" id="f-course"
+               placeholder="e.g. Computer Science" />
+        <span class="error" id="e-course"></span>
+      </div>
+
+      <div class="form-group">
+        <label>Mark (0 - 100) *</label>
+        <input type="number" id="f-mark"
+               placeholder="e.g. 85" min="0" max="100" />
+        <span class="error" id="e-mark"></span>
+      </div>
+
+    </div>
+
+    <!-- Server error message -->
+    <div class="server-error" id="server-error"></div>
+
+    <button id="btn-add">+ Add Student</button>
+
+  </section>
+
+  <!-- STATS -->
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num" id="s-total">0</div>
+      <div class="stat-label">Total Students</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="s-avg">0</div>
+      <div class="stat-label">Average Mark</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="s-pass">0</div>
+      <div class="stat-label">Passed</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num" id="s-fail">0</div>
+      <div class="stat-label">Failed</div>
+    </div>
+  </div>
+
+  <!-- STUDENT LIST -->
+  <section class="list-section">
+    <div class="list-header">
+      <h2>All Students</h2>
+      <span id="result-count"></span>
+    </div>
+
+    <!-- Search box -->
+    <input type="text" id="search-input"
+           placeholder="Search by name or course..."
+           class="search-box" />
+
+    <!-- Table -->
+    <div class="table-wrap">
+      <table id="students-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Name</th>
+            <th>Email</th>
+            <th>Course</th>
+            <th>Mark</th>
+            <th>Grade</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="table-body">
+          <!-- Rows added by JavaScript -->
+        </tbody>
+      </table>
+    </div>
+
+    <div class="no-results" id="no-results">
+      No students found.
+    </div>
+
+  </section>
+
+  <!-- Load JavaScript last -->
+  <script src="app.js"></script>
+
+</body>
+</html>

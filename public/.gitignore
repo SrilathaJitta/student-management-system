@@ -1,0 +1,9 @@
+# Do not upload password file to GitHub
+.env
+
+# Do not upload Python cache files
+__pycache__/
+*.pyc
+
+# Do not upload VS Code settings
+.vscode/
